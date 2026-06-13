@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREENLANDIA — Искусство покоя</title>
+
+<!-- Open Graph -->
+<meta property="og:title" content="GREENLANDIA — Искусство покоя">
+<meta property="og:description" content="Премиальные подвесные кресла-качели ручной работы. Доставка по всему Кыргызстану. Гарантия 2 года.">
+<meta property="og:image" content="https://greenlandia.kg/scene1.webp">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta name="description" content="Премиальные подвесные кресла-качели и наборы мебели ручной работы из ротанга. В подарок матрас, подушки и чехол от дождя. Доставка по Кыргызстану.">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root {
+  --bg: #0a0908;
+  --cream: #ede6d8;
+  --sand: #c4b59a;
+  --gold: #c9a96e;
+  --text-soft: #8a8270;
+}
+html {
+  overflow-x: hidden;
+  width: 100%;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+body::after {
+  content:''; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.035;
+}
+.progress { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: var(--gold); z-index: 200; }
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 150;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.8rem 3rem; mix-blend-mode: difference;
+}
+.logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; letter-spacing: 0.3em; color: #fff; }
+.nav-cta {
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,0.4);
+  padding: 10px 24px; transition: all 0.3s;
+}
+.nav-cta:hover { background: #fff; color: #000; }
+.scene { height: 100vh; width: 100%; position: relative; overflow: hidden; display: flex; align-items: center; }
+.scene-bg { position: absolute; inset: 0; background-size: cover; background-position: center; will-change: transform; }
+.scene-tint { position: absolute; inset: 0; }
+.scene-content { position: relative; z-index: 5; padding: 0 6vw; width: 100%; will-change: transform, opacity; }
+.scene-label {
+  font-size: 11px; letter-spacing: 0.45em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 14px;
+}
+.scene-label::before { content:''; width: 40px; height: 1px; background: var(--gold); }
+.scene-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(44px, 7vw, 130px);
+  font-weight: 300; line-height: 0.95; color: var(--cream); max-width: 14ch;
+}
+.scene-title em { font-style: italic; color: var(--gold); }
+.scene-desc { font-size: clamp(14px,1.4vw,17px); color: var(--cream); max-width: 380px; line-height: 1.9; margin-top: 2rem; opacity: 0.85; }
+.text-right { text-align: right; margin-left: auto; }
+.text-right .scene-label { justify-content: flex-end; }
+.text-right .scene-label::before { display: none; }
+.text-right .scene-label::after { content:''; width: 40px; height: 1px; background: var(--gold); }
+.text-right .scene-title, .text-right .scene-desc { margin-left: auto; }
+.text-center { text-align: center; }
+.text-center .scene-content-inner { margin: 0 auto; }
+.text-center .scene-label { justify-content: center; }
+.text-center .scene-title { max-width: none; }
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  z-index: 10; font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase;
+  color: var(--cream); display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.hero-scroll::after { content:''; width: 1px; height: 45px; background: linear-gradient(var(--gold),transparent); }
+.interlude {
+  min-height: 100vh; background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 4rem 2rem; position: relative;
+}
+.interlude-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5.5vw, 90px); font-weight: 300;
+  line-height: 1.15; color: var(--cream); max-width: 16ch;
+}
+.interlude-text em { font-style: italic; color: var(--gold); }
+.interlude .word { display: inline-block; opacity: 0.12; transition: opacity 0.3s; }
+
+/* ═══ COLLECTION / PRODUCTS ═══ */
+.collection { background: var(--bg); padding: 10rem 6vw; }
+.collection-head { text-align: center; margin-bottom: 6rem; }
+.collection-head .scene-label { justify-content: center; }
+.collection-head .scene-label::before { display: none; }
+.collection-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px,6vw,90px); font-weight: 300; color: var(--cream);
+}
+.collection-title em { font-style: italic; color: var(--gold); }
+
+/* Vertical product slides */
+.products-list { display: flex; flex-direction: column; max-width: 1300px; margin: 0 auto; }
+.product-slide {
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center; gap: 6vw;
+  padding: 6rem 0;
+  border-top: 1px solid rgba(201,169,110,0.12);
+}
+.product-slide:nth-child(even) .product-img { order: 2; }
+.product-slide:nth-child(even) .product-info { order: 1; }
+.product-img { aspect-ratio: 3/4; overflow: hidden; border-radius: 2px; }
+.product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(0.2,0.8,0.2,1); }
+.product-slide:hover .product-img img { transform: scale(1.05); }
+.product-info { display: flex; flex-direction: column; gap: 1.4rem; }
+.product-tag {
+  font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold);
+  display: flex; align-items: center; gap: 12px;
+}
+.product-tag::before { content:''; width: 30px; height: 1px; background: var(--gold); }
+.product-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(40px, 5vw, 76px); font-weight: 300; color: var(--cream); line-height: 1;
+}
+.product-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 3vw, 48px); font-weight: 300; color: var(--gold);
+}
+.product-price span { font-size: 0.55em; color: var(--sand); letter-spacing: 0.2em; }
+.product-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.product-features li {
+  font-size: clamp(13px,1.3vw,15px); color: var(--cream); opacity: 0.75;
+  display: flex; align-items: center; gap: 10px;
+}
+.product-features li::before { content:''; width: 20px; height: 1px; background: var(--gold); flex-shrink: 0; }
+.product-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 36px; font-size: 11px; letter-spacing: 0.2em;
+  text-transform: uppercase; text-decoration: none;
+  background: var(--gold); color: var(--bg);
+  transition: all 0.4s; align-self: flex-start; margin-top: 0.5rem;
+}
+.product-btn:hover { background: var(--sand); transform: translateY(-2px); }
+
+@media(max-width:700px){
+  .product-slide { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 0; }
+  .product-slide:nth-child(even) .product-img { order: 0; }
+  .product-slide:nth-child(even) .product-info { order: 0; }
+}
+
+.final { height: 100vh; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
+.final-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.final-tint { position: absolute; inset: 0; background: rgba(10,9,8,0.55); }
+.final-content { position: relative; z-index: 5; padding: 2rem; }
+.final-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(44px,8vw,140px); font-weight: 300; line-height: 0.95; color: var(--cream); }
+.final-title em { font-style: italic; color: var(--gold); }
+.final-sub { font-size: 14px; color: var(--cream); letter-spacing: 0.1em; margin: 2rem 0 3rem; opacity: 0.85; }
+.btns { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 12px; padding: 18px 44px; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; transition: all 0.4s; }
+.btn-gold { background: var(--gold); color: var(--bg); }
+.btn-gold:hover { background: var(--sand); transform: translateY(-2px); }
+.btn-ghost { border: 1px solid rgba(237,230,216,0.4); color: var(--cream); }
+.btn-ghost:hover { border-color: var(--cream); }
+footer { padding: 3rem 6vw; background: var(--bg); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(201,169,110,0.12); font-size: 11px; letter-spacing: 0.1em; color: var(--text-soft); }
+footer .logo { font-size: 1.2rem; }
+@media (max-width: 800px) {
+  nav { padding: 1.4rem 1.5rem; }
+  .scene-content { padding: 0 8vw; }
+  .text-right { text-align: left; margin-left: 0; }
+  .text-right .scene-title, .text-right .scene-desc { margin-left: 0; margin-right: auto; }
+  .text-right .scene-label { justify-content: flex-start; }
+  .text-right .scene-label::after { display:none; }
+  .text-right .scene-label::before { content:''; display:block; width:40px; height:1px; background:var(--gold); }
+  .collection { padding: 5rem 1.5rem; }
+  footer { flex-direction: column; gap: 1.2rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<nav>
+  <div class="logo">GREENLANDIA</div>
+  <a href="#final" class="nav-cta">Заказать</a>
+</nav>
+
+<section class="scene" id="s1">
+  <div class="scene-bg" style="background-image:url('scene1.webp')"></div>
+  <div class="scene-tint" style="background:radial-gradient(ellipse at center,transparent 20%,rgba(10,9,8,0.55) 90%)"></div>
+  <div class="scene-content text-center">
+    <div class="scene-content-inner">
+      <div class="scene-label">Подвесные кресла ручной работы</div>
+      <h1 class="scene-title">Искусство<br><em>покоя</em></h1>
+      <p class="scene-desc" style="margin-left:auto;margin-right:auto;">Премиальные качели-коконы, которые превращают пространство в место тишины</p>
+    </div>
+  </div>
+  <div class="hero-scroll">Листайте</div>
+</section>
+
+<section class="scene" id="s2">
+  <div class="scene-bg" style="background-image:url('scene2.webp')"></div>
+  <div class="scene-tint" style="background:linear-gradient(to right,rgba(10,9,8,0.85) 0%,transparent 60%)"></div>
+  <div class="scene-content">
+    <div class="scene-label">Материал</div>
+    <h2 class="scene-title">Каждое<br>плетение —<br><em>вручную</em></h2>
+    <p class="scene-desc">Искусственный ротанг премиум-класса. Мастер вплетает каждую нить, создавая узор, который служит десятилетиями.</p>
+  </div>
+</section>
+
+<section class="interlude">
+  <p class="interlude-text" id="quote1">Плетёная мебель — это <em>комфорт,</em> который украшает каждый день.</p>
+</section>
+
+<section class="scene" id="s3">
+  <div class="scene-bg" style="background-image:url('scene3.webp')"></div>
+  <div class="scene-tint" style="background:linear-gradient(to right,rgba(10,9,8,0.7) 0%,transparent 55%)"></div>
+  <div class="scene-content">
+    <div class="scene-label">Атмосфера</div>
+    <h2 class="scene-title">Где дом<br>встречает<br><em>природу</em></h2>
+    <p class="scene-desc">Место, которое объединяет семью, друзей и самые тёплые моменты жизни.</p>
+  </div>
+</section>
+
+<section class="scene" id="s4">
+  <div class="scene-bg" style="background-image:url('scene4.webp')"></div>
+  <div class="scene-tint" style="background:linear-gradient(to left,rgba(10,9,8,0.7) 0%,transparent 55%)"></div>
+  <div class="scene-content text-right">
+    <div class="scene-label">Пространство</div>
+    <h2 class="scene-title">Центр<br>любой<br><em>комнаты</em></h2>
+    <p class="scene-desc">Уют под открытым небом — мебель, которая превращает обычный двор в любимое место.</p>
+  </div>
+</section>
+
+<section class="interlude">
+  <p class="interlude-text" id="quote2">Мебель, которая создаёт <em>атмосферу.</em></p>
+</section>
+
+<section class="scene" id="s5">
+  <div class="scene-bg" style="background-image:url('scene5.webp')"></div>
+  <div class="scene-tint" style="background:linear-gradient(to top,rgba(10,9,8,0.5) 0%,transparent 50%)"></div>
+  <div class="scene-content">
+    <div class="scene-label">Момент</div>
+    <h2 class="scene-title">Закаты<br>созданы для<br><em>отдыха</em></h2>
+    <p class="scene-desc">Чашка чая, любимая книга и мягкое покачивание. Лучшее завершение дня.</p>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection" id="collection">
+  <div class="collection-head">
+    <div class="scene-label">Коллекция 2026</div>
+    <h2 class="collection-title">Выберите <em>свою</em></h2>
+  </div>
+  <div class="products-list">
+
+    <!-- ТОВАР 1 -->
+    <div class="product-slide">
+      <div class="product-img">
+        <img src="product1.webp" alt="Одноместное">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Одноместное</div>
+        <div class="product-price">29 000 <span>сом</span></div>
+        <ul class="product-features">
+          <li>Нагрузка до 200 кг</li>
+          <li>В подарок матрас и подушки</li>
+          <li>В подарок чехол от дождя</li>
+        </ul>
+        <a href="https://wa.me/996700690096" class="product-btn" target="_blank">Заказать в WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- ТОВАР 2 -->
+    <div class="product-slide">
+      <div class="product-img">
+        <img src="product2.webp" alt="Двухместное">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Двухместное</div>
+        <div class="product-price">33 000 <span>сом</span></div>
+        <ul class="product-features">
+          <li>Нагрузка до 200 кг</li>
+          <li>В подарок матрас и подушки</li>
+          <li>В подарок чехол от дождя</li>
+        </ul>
+        <a href="https://wa.me/996700690096" class="product-btn" target="_blank">Заказать в WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- ТОВАР 3 -->
+    <div class="product-slide">
+      <div class="product-img">
+        <img src="product3.webp" alt="Трёхместное">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Трёхместное</div>
+        <div class="product-price">45 000 <span>сом</span></div>
+        <ul class="product-features">
+          <li>Нагрузка до 350 кг</li>
+          <li>В подарок матрас и подушки</li>
+          <li>В подарок чехол от дождя</li>
+        </ul>
+        <a href="https://wa.me/996700690096" class="product-btn" target="_blank">Заказать в WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- ТОВАР 4 -->
+    <div class="product-slide">
+      <div class="product-img">
+        <img src="product6.webp" alt="Набор на 4 человека">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Набор на 4 человека</div>
+        <div class="product-price">24 000 <span>сом</span></div>
+        <ul class="product-features">
+          <li>Размер стола 90×90 см</li>
+          <li>Прочное калёное стекло 8 мм</li>
+          <li>В подарок мягкие сидушки</li>
+        </ul>
+        <a href="https://wa.me/996700690096" class="product-btn" target="_blank">Заказать в WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- ТОВАР 5 -->
+    <div class="product-slide">
+      <div class="product-img">
+        <img src="product4.webp" alt="Набор на 6 человек">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Набор на 6 человек</div>
+        <div class="product-price">34 000 <span>сом</span></div>
+        <ul class="product-features">
+          <li>Размер стола 140×90 см</li>
+          <li>Прочное калёное стекло 8 мм</li>
+          <li>В подарок мягкие сидушки</li>
+        </ul>
+        <a href="https://wa.me/996700690096" class="product-btn" target="_blank">Заказать в WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- ТОВАР 6 -->
+    <div class="product-slide">
+      <div class="product-img">
+        <img src="product5.webp" alt="Набор на 8 человек">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Набор на 8 человек</div>
+        <div class="product-price">43 000 <span>сом</span></div>
+        <ul class="product-features">
+          <li>Размер стола 200×90 см</li>
+          <li>Прочное калёное стекло 8 мм</li>
+          <li>В подарок мягкие сидушки</li>
+        </ul>
+        <a href="https://wa.me/996700690096" class="product-btn" target="_blank">Заказать в WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- СЛЕДУЮЩИЕ ТОВАРЫ ДОБАВЛЯЙ СЮДА -->
+
+  </div>
+</section>
+
+<section class="final" id="final">
+  <div class="final-bg" style="background-image:url('scene6.webp')"></div>
+  <div class="final-tint"></div>
+  <div class="final-content">
+    <h2 class="final-title">Ваш уголок<br><em>покоя</em></h2>
+    <p class="final-sub">Доставка по всему Кыргызстану · Гарантия 2 года</p>
+    <div class="btns">
+      <a href="https://wa.me/996700690096" target="_blank" class="btn btn-gold">Написать в WhatsApp</a>
+      <a href="https://instagram.com/greenlandia_e" target="_blank" class="btn btn-ghost">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ПОЧЕМУ МЫ -->
+<section style="background:var(--bg);padding:5rem 2rem;text-align:center;">
+  <div style="max-width:900px;margin:0 auto;">
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,46px);font-weight:300;margin-bottom:2.5rem;color:var(--cream);">
+      Почему выбирают <em style="color:var(--gold);font-style:italic;">GREENLANDIA</em>
+    </h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;text-align:left;">
+      <div>
+        <div style="font-size:28px;margin-bottom:0.8rem;">🪵</div>
+        <div style="font-size:15px;color:var(--cream);margin-bottom:0.4rem;">Премиальный ротанг</div>
+        <div style="font-size:13px;color:var(--text-soft);line-height:1.7;">Не выгорает на солнце, служит десятилетиями без потери вида</div>
+      </div>
+      <div>
+        <div style="font-size:28px;margin-bottom:0.8rem;">🎁</div>
+        <div style="font-size:15px;color:var(--cream);margin-bottom:0.4rem;">Подарки в комплекте</div>
+        <div style="font-size:13px;color:var(--text-soft);line-height:1.7;">Матрас, подушки и чехол от дождя — без доплат</div>
+      </div>
+      <div>
+        <div style="font-size:28px;margin-bottom:0.8rem;">🚚</div>
+        <div style="font-size:15px;color:var(--cream);margin-bottom:0.4rem;">Доставка по КР</div>
+        <div style="font-size:13px;color:var(--text-soft);line-height:1.7;">Доставляем в любой регион Кыргызстана, быстро и аккуратно</div>
+      </div>
+      <div>
+        <div style="font-size:28px;margin-bottom:0.8rem;">🛡️</div>
+        <div style="font-size:15px;color:var(--cream);margin-bottom:0.4rem;">Гарантия 2 года</div>
+        <div style="font-size:13px;color:var(--text-soft);line-height:1.7;">Уверенность в качестве каждого изделия</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- СПОСОБЫ ОПЛАТЫ -->
+<section style="background:#03060a;padding:3rem 2rem;text-align:center;border-top:1px solid rgba(201,169,110,0.08);">
+  <div style="font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--text-soft);margin-bottom:1.2rem;">Способы оплаты</div>
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
+    <div style="padding:10px 20px;border:1px solid rgba(201,169,110,0.2);border-radius:8px;font-size:13px;color:var(--cream);background:rgba(201,169,110,0.05);">💳 Visa</div>
+    <div style="padding:10px 20px;border:1px solid rgba(201,169,110,0.2);border-radius:8px;font-size:13px;color:var(--cream);background:rgba(201,169,110,0.05);">💳 Mastercard</div>
+    <div style="padding:10px 20px;border:1px solid rgba(201,169,110,0.2);border-radius:8px;font-size:13px;color:var(--cream);background:rgba(201,169,110,0.05);">📱 MBank</div>
+    <div style="padding:10px 20px;border:1px solid rgba(201,169,110,0.2);border-radius:8px;font-size:13px;color:var(--cream);background:rgba(201,169,110,0.05);">⭕ O!Bank</div>
+    <div style="padding:10px 20px;border:1px solid rgba(201,169,110,0.2);border-radius:8px;font-size:13px;color:var(--cream);background:rgba(201,169,110,0.05);">💵 Наличными при получении</div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">GREENLANDIA</div>
+  <div>
+    <a href="tel:+996700690096" style="color:var(--gold);text-decoration:none;letter-spacing:0.1em;">+996 700 69 00 96</a>
+  </div>
+  <div>© 2026 · Бишкек, Кыргызстан 🇰🇬</div>
+</footer>
+
+<!-- ПЛАВАЮЩАЯ КНОПКА ЗВОНКА -->
+<a href="tel:+996700690096" id="floatCall" style="
+  position:fixed;bottom:24px;right:24px;z-index:9998;
+  width:56px;height:56px;border-radius:50%;
+  background:var(--gold);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(201,169,110,0.5);
+  text-decoration:none;animation:floatPulse 2.5s ease-in-out infinite;
+">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a0908" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.27a2 2 0 0 1 2.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0 1 22 16.92z"/>
+  </svg>
+</a>
+<style>
+@keyframes floatPulse {
+  0%,100% { box-shadow: 0 6px 24px rgba(201,169,110,0.5); }
+  50% { box-shadow: 0 6px 32px rgba(201,169,110,0.8), 0 0 0 8px rgba(201,169,110,0.08); }
+}
+@media (max-width:600px){
+  #floatCall{ width:50px; height:50px; bottom:18px; right:18px; }
+}
+</style>
+
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// Force scroll to top on load — remove hash and reset scroll
+if (window.location.hash) {
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+if (history.scrollRestoration) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+window.addEventListener('load', () => {
+  window.scrollTo(0, 0);
+  setTimeout(() => window.scrollTo(0, 0), 50);
+});
+
+gsap.to('#progress', {
+  width: '100%', ease: 'none',
+  scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 0.3 }
+});
+
+document.querySelectorAll('.scene').forEach(scene => {
+  const bg = scene.querySelector('.scene-bg');
+  gsap.fromTo(bg, { yPercent: -8, scale: 1.12 }, {
+    yPercent: 8, scale: 1.12, ease: 'none',
+    scrollTrigger: { trigger: scene, start: 'top bottom', end: 'bottom top', scrub: true }
+  });
+});
+
+document.querySelectorAll('.scene-content').forEach(content => {
+  const label = content.querySelector('.scene-label');
+  const title = content.querySelector('.scene-title');
+  const desc = content.querySelector('.scene-desc');
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: content.closest('.scene'), start: 'top 60%', toggleActions: 'play none none reverse' }
+  });
+  if (label) tl.from(label, { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' });
+  if (title) tl.from(title, { y: 50, opacity: 0, duration: 1, ease: 'power3.out' }, '-=0.5');
+  if (desc) tl.from(desc, { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.6');
+});
+
+document.querySelectorAll('.interlude-text').forEach(el => {
+  const html = el.innerHTML;
+  const temp = document.createElement('div');
+  temp.innerHTML = html;
+  function wrapWords(node) {
+    const out = [];
+    node.childNodes.forEach(child => {
+      if (child.nodeType === 3) {
+        child.textContent.split(/(\s+)/).forEach(w => {
+          if (w.trim()) { const s = document.createElement('span'); s.className='word'; s.textContent=w; out.push(s); }
+          else if (w) out.push(document.createTextNode(w));
+        });
+      } else {
+        const em = document.createElement(child.tagName);
+        em.className = child.className;
+        child.textContent.split(/(\s+)/).forEach(w => {
+          if (w.trim()) { const s = document.createElement('span'); s.className='word'; s.textContent=w; em.appendChild(s); }
+          else if (w) em.appendChild(document.createTextNode(w));
+        });
+        out.push(em);
+      }
+    });
+    return out;
+  }
+  el.innerHTML = '';
+  wrapWords(temp).forEach(n => el.appendChild(n));
+  gsap.to(el.querySelectorAll('.word'), {
+    opacity: 1, stagger: 0.08, ease: 'none',
+    scrollTrigger: { trigger: el, start: 'top 75%', end: 'bottom 55%', scrub: 0.5 }
+  });
+});
+
+gsap.from('.collection-head', {
+  y: 40, opacity: 0, duration: 1, ease: 'power3.out',
+  scrollTrigger: { trigger: '.collection-head', start: 'top 80%' }
+});
+
+gsap.utils.toArray('.product-slide').forEach((slide, i) => {
+  gsap.from(slide.querySelector('.product-img'), {
+    x: i % 2 === 0 ? -60 : 60, opacity: 0, duration: 1.2, ease: 'power3.out',
+    scrollTrigger: { trigger: slide, start: 'top 75%', toggleActions: 'play none none reverse' }
+  });
+  gsap.from(slide.querySelector('.product-info').children, {
+    y: 40, opacity: 0, duration: 1, stagger: 0.12, ease: 'power3.out',
+    scrollTrigger: { trigger: slide, start: 'top 70%', toggleActions: 'play none none reverse' }
+  });
+});
+
+gsap.from('.final-content > *', {
+  y: 50, opacity: 0, duration: 1, stagger: 0.15, ease: 'power3.out',
+  scrollTrigger: { trigger: '.final', start: 'top 60%' }
+});
+</script>
+</body>
+</html>
