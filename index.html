@@ -24,10 +24,6 @@
   --gold: #c9a96e;
   --text-soft: #8a8270;
 }
-html {
-  overflow-x: hidden;
-  width: 100%;
-}
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   background: var(--bg);
@@ -35,8 +31,6 @@ body {
   font-family: 'Jost', sans-serif;
   font-weight: 300;
   overflow-x: hidden;
-  width: 100%;
-  position: relative;
 }
 body::after {
   content:''; position: fixed; inset: 0; z-index: 9999; pointer-events: none;
@@ -124,6 +118,7 @@ nav {
 .product-slide:nth-child(even) .product-info { order: 1; }
 .product-img { aspect-ratio: 3/4; overflow: hidden; border-radius: 2px; }
 .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(0.2,0.8,0.2,1); }
+.product-img--contain img { object-fit: contain; background: var(--bg); }
 .product-slide:hover .product-img img { transform: scale(1.05); }
 .product-info { display: flex; flex-direction: column; gap: 1.4rem; }
 .product-tag {
@@ -156,9 +151,11 @@ nav {
 .product-btn:hover { background: var(--sand); transform: translateY(-2px); }
 
 @media(max-width:700px){
-  .product-slide { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 0; }
+  .product-slide { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; }
   .product-slide:nth-child(even) .product-img { order: 0; }
   .product-slide:nth-child(even) .product-info { order: 0; }
+  .product-img { aspect-ratio: 4/3; margin: 0 -6vw; border-radius: 0; }
+  .product-img img { object-fit: cover; }
 }
 
 .final { height: 100vh; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; }
@@ -202,9 +199,9 @@ footer .logo { font-size: 1.2rem; }
   <div class="scene-tint" style="background:radial-gradient(ellipse at center,transparent 20%,rgba(10,9,8,0.55) 90%)"></div>
   <div class="scene-content text-center">
     <div class="scene-content-inner">
-      <div class="scene-label">Подвесные кресла ручной работы</div>
-      <h1 class="scene-title">Искусство<br><em>покоя</em></h1>
-      <p class="scene-desc" style="margin-left:auto;margin-right:auto;">Премиальные качели-коконы, которые превращают пространство в место тишины</p>
+      <div class="scene-label" data-cms="hero.label">Подвесные кресла ручной работы</div>
+      <h1 class="scene-title" data-cms="hero.title">Искусство<br><em>покоя</em></h1>
+      <p class="scene-desc" data-cms="hero.desc" style="margin-left:auto;margin-right:auto;">Премиальные качели-коконы, которые превращают пространство в место тишины</p>
     </div>
   </div>
   <div class="hero-scroll">Листайте</div>
@@ -214,23 +211,23 @@ footer .logo { font-size: 1.2rem; }
   <div class="scene-bg" style="background-image:url('scene2.webp')"></div>
   <div class="scene-tint" style="background:linear-gradient(to right,rgba(10,9,8,0.85) 0%,transparent 60%)"></div>
   <div class="scene-content">
-    <div class="scene-label">Материал</div>
-    <h2 class="scene-title">Каждое<br>плетение —<br><em>вручную</em></h2>
-    <p class="scene-desc">Искусственный ротанг премиум-класса. Мастер вплетает каждую нить, создавая узор, который служит десятилетиями.</p>
+    <div class="scene-label" data-cms="s2.label">Материал</div>
+    <h2 class="scene-title" data-cms="s2.title">Каждое<br>плетение —<br><em>вручную</em></h2>
+    <p class="scene-desc" data-cms="s2.desc">Искусственный ротанг премиум-класса. Мастер вплетает каждую нить, создавая узор, который служит десятилетиями.</p>
   </div>
 </section>
 
 <section class="interlude">
-  <p class="interlude-text" id="quote1">Плетёная мебель — это <em>комфорт,</em> который украшает каждый день.</p>
+  <p class="interlude-text" id="quote1" data-cms="quote1">Плетёная мебель — это <em>комфорт,</em> который украшает каждый день.</p>
 </section>
 
 <section class="scene" id="s3">
   <div class="scene-bg" style="background-image:url('scene3.webp')"></div>
   <div class="scene-tint" style="background:linear-gradient(to right,rgba(10,9,8,0.7) 0%,transparent 55%)"></div>
   <div class="scene-content">
-    <div class="scene-label">Атмосфера</div>
-    <h2 class="scene-title">Где дом<br>встречает<br><em>природу</em></h2>
-    <p class="scene-desc">Место, которое объединяет семью, друзей и самые тёплые моменты жизни.</p>
+    <div class="scene-label" data-cms="s3.label">Атмосфера</div>
+    <h2 class="scene-title" data-cms="s3.title">Где дом<br>встречает<br><em>природу</em></h2>
+    <p class="scene-desc" data-cms="s3.desc">Место, которое объединяет семью, друзей и самые тёплые моменты жизни.</p>
   </div>
 </section>
 
@@ -238,33 +235,33 @@ footer .logo { font-size: 1.2rem; }
   <div class="scene-bg" style="background-image:url('scene4.webp')"></div>
   <div class="scene-tint" style="background:linear-gradient(to left,rgba(10,9,8,0.7) 0%,transparent 55%)"></div>
   <div class="scene-content text-right">
-    <div class="scene-label">Пространство</div>
-    <h2 class="scene-title">Центр<br>любой<br><em>комнаты</em></h2>
-    <p class="scene-desc">Уют под открытым небом — мебель, которая превращает обычный двор в любимое место.</p>
+    <div class="scene-label" data-cms="s4.label">Пространство</div>
+    <h2 class="scene-title" data-cms="s4.title">Центр<br>любой<br><em>комнаты</em></h2>
+    <p class="scene-desc" data-cms="s4.desc">Уют под открытым небом — мебель, которая превращает обычный двор в любимое место.</p>
   </div>
 </section>
 
 <section class="interlude">
-  <p class="interlude-text" id="quote2">Мебель, которая создаёт <em>атмосферу.</em></p>
+  <p class="interlude-text" id="quote2" data-cms="quote2">Мебель, которая создаёт <em>атмосферу.</em></p>
 </section>
 
 <section class="scene" id="s5">
   <div class="scene-bg" style="background-image:url('scene5.webp')"></div>
   <div class="scene-tint" style="background:linear-gradient(to top,rgba(10,9,8,0.5) 0%,transparent 50%)"></div>
   <div class="scene-content">
-    <div class="scene-label">Момент</div>
-    <h2 class="scene-title">Закаты<br>созданы для<br><em>отдыха</em></h2>
-    <p class="scene-desc">Чашка чая, любимая книга и мягкое покачивание. Лучшее завершение дня.</p>
+    <div class="scene-label" data-cms="s5.label">Момент</div>
+    <h2 class="scene-title" data-cms="s5.title">Закаты<br>созданы для<br><em>отдыха</em></h2>
+    <p class="scene-desc" data-cms="s5.desc">Чашка чая, любимая книга и мягкое покачивание. Лучшее завершение дня.</p>
   </div>
 </section>
 
 <!-- COLLECTION -->
 <section class="collection" id="collection">
   <div class="collection-head">
-    <div class="scene-label">Коллекция 2026</div>
-    <h2 class="collection-title">Выберите <em>свою</em></h2>
+    <div class="scene-label" data-cms="collection.label">Коллекция 2026</div>
+    <h2 class="collection-title" data-cms="collection.title">Выберите <em>свою</em></h2>
   </div>
-  <div class="products-list">
+  <div class="products-list" id="productsList">
 
     <!-- ТОВАР 1 -->
     <div class="product-slide">
@@ -279,7 +276,7 @@ footer .logo { font-size: 1.2rem; }
           <li>В подарок матрас и подушки</li>
           <li>В подарок чехол от дождя</li>
         </ul>
-        <a href="https://wa.me/996700690096" class="product-btn" target="_blank">Заказать в WhatsApp</a>
+        <a href="https://wa.me/996700690096" class="product-btn" data-cms-href="whatsapp" target="_blank">Заказать в WhatsApp</a>
       </div>
     </div>
 
@@ -296,7 +293,7 @@ footer .logo { font-size: 1.2rem; }
           <li>В подарок матрас и подушки</li>
           <li>В подарок чехол от дождя</li>
         </ul>
-        <a href="https://wa.me/996700690096" class="product-btn" target="_blank">Заказать в WhatsApp</a>
+        <a href="https://wa.me/996700690096" class="product-btn" data-cms-href="whatsapp" target="_blank">Заказать в WhatsApp</a>
       </div>
     </div>
 
@@ -313,14 +310,14 @@ footer .logo { font-size: 1.2rem; }
           <li>В подарок матрас и подушки</li>
           <li>В подарок чехол от дождя</li>
         </ul>
-        <a href="https://wa.me/996700690096" class="product-btn" target="_blank">Заказать в WhatsApp</a>
+        <a href="https://wa.me/996700690096" class="product-btn" data-cms-href="whatsapp" target="_blank">Заказать в WhatsApp</a>
       </div>
     </div>
 
     <!-- ТОВАР 4 -->
     <div class="product-slide">
       <div class="product-img">
-        <img src="product6.webp" alt="Набор на 4 человека">
+        <img src="product6.webp" alt="Набор на 4 человека" style="object-fit:contain;">
       </div>
       <div class="product-info">
         <div class="product-tag">Набор на 4 человека</div>
@@ -330,7 +327,7 @@ footer .logo { font-size: 1.2rem; }
           <li>Прочное калёное стекло 8 мм</li>
           <li>В подарок мягкие сидушки</li>
         </ul>
-        <a href="https://wa.me/996700690096" class="product-btn" target="_blank">Заказать в WhatsApp</a>
+        <a href="https://wa.me/996700690096" class="product-btn" data-cms-href="whatsapp" target="_blank">Заказать в WhatsApp</a>
       </div>
     </div>
 
@@ -340,18 +337,35 @@ footer .logo { font-size: 1.2rem; }
         <img src="product4.webp" alt="Набор на 6 человек">
       </div>
       <div class="product-info">
-        <div class="product-tag">Набор на 6 человек</div>
+        <div class="product-tag">Набор на 6 человек Grand</div>
         <div class="product-price">34 000 <span>сом</span></div>
         <ul class="product-features">
           <li>Размер стола 140×90 см</li>
           <li>Прочное калёное стекло 8 мм</li>
           <li>В подарок мягкие сидушки</li>
         </ul>
-        <a href="https://wa.me/996700690096" class="product-btn" target="_blank">Заказать в WhatsApp</a>
+        <a href="https://wa.me/996700690096" class="product-btn" data-cms-href="whatsapp" target="_blank">Заказать в WhatsApp</a>
       </div>
     </div>
 
     <!-- ТОВАР 6 -->
+    <div class="product-slide">
+      <div class="product-img">
+        <img src="fonka.png" alt="Набор на 6 человек Luxe" style="object-fit:contain;">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">Набор на 6 человек Luxe</div>
+        <div class="product-price">55 000 <span>сом</span></div>
+        <ul class="product-features">
+          <li>Размер стола 140×90 см</li>
+          <li>Прочное калёное стекло 8 мм</li>
+          <li>В подарок матрас и подушки</li>
+        </ul>
+        <a href="https://wa.me/996700690096" class="product-btn" data-cms-href="whatsapp" target="_blank">Заказать в WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- ТОВАР 7 -->
     <div class="product-slide">
       <div class="product-img">
         <img src="product5.webp" alt="Набор на 8 человек">
@@ -364,11 +378,9 @@ footer .logo { font-size: 1.2rem; }
           <li>Прочное калёное стекло 8 мм</li>
           <li>В подарок мягкие сидушки</li>
         </ul>
-        <a href="https://wa.me/996700690096" class="product-btn" target="_blank">Заказать в WhatsApp</a>
+        <a href="https://wa.me/996700690096" class="product-btn" data-cms-href="whatsapp" target="_blank">Заказать в WhatsApp</a>
       </div>
     </div>
-
-    <!-- СЛЕДУЮЩИЕ ТОВАРЫ ДОБАВЛЯЙ СЮДА -->
 
   </div>
 </section>
@@ -377,11 +389,11 @@ footer .logo { font-size: 1.2rem; }
   <div class="final-bg" style="background-image:url('scene6.webp')"></div>
   <div class="final-tint"></div>
   <div class="final-content">
-    <h2 class="final-title">Ваш уголок<br><em>покоя</em></h2>
-    <p class="final-sub">Доставка по всему Кыргызстану · Гарантия 2 года</p>
+    <h2 class="final-title" data-cms="final.title">Ваш уголок<br><em>покоя</em></h2>
+    <p class="final-sub" data-cms="final.sub">Доставка по всему Кыргызстану · Гарантия 2 года</p>
     <div class="btns">
-      <a href="https://wa.me/996700690096" target="_blank" class="btn btn-gold">Написать в WhatsApp</a>
-      <a href="https://instagram.com/greenlandia_e" target="_blank" class="btn btn-ghost">Instagram</a>
+      <a href="https://wa.me/996700690096" data-cms-href="whatsapp" target="_blank" class="btn btn-gold">Написать в WhatsApp</a>
+      <a href="https://instagram.com/greenlandia_e" data-cms-href="instagram" target="_blank" class="btn btn-ghost">Instagram</a>
     </div>
   </div>
 </section>
@@ -389,10 +401,10 @@ footer .logo { font-size: 1.2rem; }
 <!-- ПОЧЕМУ МЫ -->
 <section style="background:var(--bg);padding:5rem 2rem;text-align:center;">
   <div style="max-width:900px;margin:0 auto;">
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,46px);font-weight:300;margin-bottom:2.5rem;color:var(--cream);">
+    <h2 data-cms="advantages.title" style="font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,46px);font-weight:300;margin-bottom:2.5rem;color:var(--cream);">
       Почему выбирают <em style="color:var(--gold);font-style:italic;">GREENLANDIA</em>
     </h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;text-align:left;">
+    <div id="advantagesGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;text-align:left;">
       <div>
         <div style="font-size:28px;margin-bottom:0.8rem;">🪵</div>
         <div style="font-size:15px;color:var(--cream);margin-bottom:0.4rem;">Премиальный ротанг</div>
@@ -432,13 +444,13 @@ footer .logo { font-size: 1.2rem; }
 <footer>
   <div class="logo">GREENLANDIA</div>
   <div>
-    <a href="tel:+996700690096" style="color:var(--gold);text-decoration:none;letter-spacing:0.1em;">+996 700 69 00 96</a>
+    <a href="tel:+996700690096" data-cms-href="phone" data-cms="contact.phone" style="color:var(--gold);text-decoration:none;letter-spacing:0.1em;">+996 700 69 00 96</a>
   </div>
-  <div>© 2026 · Бишкек, Кыргызстан 🇰🇬</div>
+  <div data-cms="footer.copyright">© 2026 · Бишкек, Кыргызстан 🇰🇬</div>
 </footer>
 
 <!-- ПЛАВАЮЩАЯ КНОПКА ЗВОНКА -->
-<a href="tel:+996700690096" id="floatCall" style="
+<a href="tel:+996700690096" id="floatCall" data-cms-href="phone" style="
   position:fixed;bottom:24px;right:24px;z-index:9998;
   width:56px;height:56px;border-radius:50%;
   background:var(--gold);display:flex;align-items:center;justify-content:center;
@@ -449,99 +461,100 @@ footer .logo { font-size: 1.2rem; }
     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.7 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.27a2 2 0 0 1 2.11-.45c.74.34 1.53.57 2.34.7A2 2 0 0 1 22 16.92z"/>
   </svg>
 </a>
-
-<!-- ПЛАВАЮЩАЯ КНОПКА ОТЗЫВЫ -->
-<button id="floatReviews" onclick="document.getElementById('reviewsModal').classList.add('open')" style="
-  position:fixed;bottom:24px;right:92px;z-index:9998;
-  width:56px;height:56px;border-radius:50%;
-  background:rgba(10,9,8,0.85);border:1.5px solid var(--gold);
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 6px 24px rgba(0,0,0,0.4);
-  cursor:pointer;backdrop-filter:blur(8px);
-">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.6">
-    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="rgba(201,169,110,0.15)"/>
-  </svg>
-</button>
-
-<!-- МОДАЛКА ОТЗЫВОВ -->
-<div id="reviewsModal" style="
-  position:fixed;inset:0;z-index:10000;
-  background:rgba(3,4,6,0.92);backdrop-filter:blur(6px);
-  display:flex;align-items:center;justify-content:center;
-  opacity:0;pointer-events:none;transition:opacity .3s ease;
-  padding:1.2rem;
-">
-  <div style="
-    background:var(--bg);border:1px solid rgba(201,169,110,0.2);
-    border-radius:16px;max-width:480px;width:100%;
-    max-height:85vh;overflow-y:auto;padding:1.8rem;
-    position:relative;
-  ">
-    <button onclick="document.getElementById('reviewsModal').classList.remove('open')" style="
-      position:absolute;top:14px;right:14px;background:none;border:none;
-      color:var(--text-soft);font-size:22px;cursor:pointer;line-height:1;
-    ">✕</button>
-
-    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:var(--cream);margin-bottom:1.5rem;text-align:center;">
-      Отзывы <em style="color:var(--gold);font-style:italic;">клиентов</em>
-    </h3>
-
-    <!-- ОТЗЫВ 1 -->
-    <div style="margin-bottom:1.8rem;padding-bottom:1.8rem;border-bottom:1px solid rgba(201,169,110,0.08);">
-      <img src="review1.jpg" style="width:100%;border-radius:10px;margin-bottom:0.8rem;display:block;" alt="Отзыв клиента">
-      <div style="font-size:13px;color:var(--cream);line-height:1.7;margin-bottom:0.4rem;">
-        "Заказывали трёхместное кресло — собрались всей семьёй вечером, очень удобно и красиво. Спасибо за качество!"
-      </div>
-      <div style="font-size:11px;color:var(--gold);letter-spacing:0.1em;">— Семья Асановых, Бишкек</div>
-    </div>
-
-    <!-- ОТЗЫВ 2 -->
-    <div style="margin-bottom:1.8rem;padding-bottom:1.8rem;border-bottom:1px solid rgba(201,169,110,0.08);">
-      <img src="review2.jpg" style="width:100%;border-radius:10px;margin-bottom:0.8rem;display:block;" alt="Отзыв клиента">
-      <div style="font-size:13px;color:var(--cream);line-height:1.7;margin-bottom:0.4rem;">
-        "Идеально вписалось в наш двор — теперь любимое место для вечеров на закате. Качество плетения супер!"
-      </div>
-      <div style="font-size:11px;color:var(--gold);letter-spacing:0.1em;">— Айгуль и Марат</div>
-    </div>
-
-    <!-- ОТЗЫВ 3 (видео) -->
-    <div>
-      <div style="
-        width:100%;aspect-ratio:16/9;border-radius:10px;margin-bottom:0.8rem;
-        background:rgba(201,169,110,0.06);border:1px solid rgba(201,169,110,0.15);
-        display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;
-      ">
-        <div style="
-          width:48px;height:48px;border-radius:50%;background:var(--gold);
-          display:flex;align-items:center;justify-content:center;
-        ">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#0a0908"><path d="M8 5v14l11-7z"/></svg>
-        </div>
-        <span style="font-size:11px;color:var(--text-soft);">Видео-отзыв скоро</span>
-      </div>
-      <div style="font-size:13px;color:var(--cream);line-height:1.7;margin-bottom:0.4rem;">
-        "Установили во дворе — теперь все соседи спрашивают где заказывали 😄 Очень удобно, материал приятный."
-      </div>
-      <div style="font-size:11px;color:var(--gold);letter-spacing:0.1em;">— Тимур, Бишкек</div>
-    </div>
-
-  </div>
-</div>
 <style>
-#reviewsModal.open { opacity:1 !important; pointer-events:auto !important; }
 @keyframes floatPulse {
   0%,100% { box-shadow: 0 6px 24px rgba(201,169,110,0.5); }
   50% { box-shadow: 0 6px 32px rgba(201,169,110,0.8), 0 0 0 8px rgba(201,169,110,0.08); }
 }
 @media (max-width:600px){
   #floatCall{ width:50px; height:50px; bottom:18px; right:18px; }
-  #floatReviews{ width:50px; height:50px; bottom:18px; right:80px; }
 }
 </style>
 
+<script src="config.js"></script>
+<script src="defaults.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
 <script>
+/* ═══════════════════════════════════════════════════════════
+   Содержимое из базы. Если базы нет или она не ответила —
+   на странице остаётся ровно то, что написано выше в HTML.
+   ═══════════════════════════════════════════════════════════ */
+const GLCFG = window.GL_CONFIG || {};
+const escAttr = s => String(s??'').replace(/"/g,'&quot;');
+const escTxt  = s => String(s??'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+
+function applyContacts(map){
+  const wa  = map['contact.whatsapp'];
+  const ph  = map['contact.phone_link'];
+  const ig  = map['contact.instagram'];
+  document.querySelectorAll('[data-cms-href]').forEach(el=>{
+    const kind = el.dataset.cmsHref;
+    if (kind==='whatsapp'  && wa) el.href = 'https://wa.me/' + String(wa).replace(/\D/g,'');
+    if (kind==='phone'     && ph) el.href = 'tel:' + String(ph).replace(/[^\d+]/g,'');
+    if (kind==='instagram' && ig) el.href = 'https://instagram.com/' + String(ig).replace(/^@/,'');
+  });
+}
+
+function applyTexts(map){
+  document.querySelectorAll('[data-cms]').forEach(el=>{
+    const v = map[el.dataset.cms];
+    if (v !== undefined && v !== null && String(v).trim() !== '') el.innerHTML = v;
+  });
+}
+
+function renderProducts(list, waNumber){
+  if (!list || !list.length) return;
+  const wa = 'https://wa.me/' + String(waNumber||'').replace(/\D/g,'');
+  document.getElementById('productsList').innerHTML = list.map(p=>`
+    <div class="product-slide">
+      <div class="product-img${p.image_fit==='contain'?' product-img--contain':''}">
+        <img src="${escAttr(p.image_url)}" alt="${escAttr(p.tag)}" loading="lazy">
+      </div>
+      <div class="product-info">
+        <div class="product-tag">${escTxt(p.tag)}</div>
+        <div class="product-price">${escTxt(p.price)} <span>${escTxt(p.currency||'сом')}</span></div>
+        <ul class="product-features">
+          ${(p.features||[]).map(f=>`<li>${escTxt(f)}</li>`).join('')}
+        </ul>
+        <a href="${wa}" class="product-btn" data-cms-href="whatsapp" target="_blank">Заказать в WhatsApp</a>
+      </div>
+    </div>`).join('');
+}
+
+function renderAdvantages(list){
+  if (!list || !list.length) return;
+  document.getElementById('advantagesGrid').innerHTML = list.map(a=>`
+    <div>
+      <div style="font-size:28px;margin-bottom:0.8rem;">${escTxt(a.icon)}</div>
+      <div style="font-size:15px;color:var(--cream);margin-bottom:0.4rem;">${escTxt(a.title)}</div>
+      <div style="font-size:13px;color:var(--text-soft);line-height:1.7;">${escTxt(a.text)}</div>
+    </div>`).join('');
+}
+
+async function loadContent(){
+  if (!GLCFG.SUPABASE_URL || !GLCFG.SUPABASE_ANON_KEY || typeof supabase === 'undefined') return;
+  try{
+    const sb = supabase.createClient(GLCFG.SUPABASE_URL, GLCFG.SUPABASE_ANON_KEY);
+    const [pr, ad, st] = await Promise.all([
+      sb.from('products').select('*').eq('is_visible', true).order('sort').order('created_at'),
+      sb.from('advantages').select('*').eq('is_visible', true).order('sort').order('created_at'),
+      sb.from('settings').select('*')
+    ]);
+    const map = {};
+    (st.data||[]).forEach(r=>{ if(String(r.value??'').trim()!=='') map[r.key]=r.value; });
+    if (Object.keys(map).length){ applyTexts(map); }
+    renderProducts(pr.data, map['contact.whatsapp'] || (window.GL_DEFAULTS?.texts?.['contact.whatsapp']));
+    renderAdvantages(ad.data);
+    applyContacts(Object.keys(map).length ? map : (window.GL_DEFAULTS?.texts || {}));
+  }catch(e){
+    /* база не ответила — оставляем то, что уже на странице */
+  }
+}
+</script>
+
+<script>
+function initAnimations(){
 gsap.registerPlugin(ScrollTrigger);
 
 // Force scroll to top on load — remove hash and reset scroll
@@ -632,6 +645,11 @@ gsap.from('.final-content > *', {
   y: 50, opacity: 0, duration: 1, stagger: 0.15, ease: 'power3.out',
   scrollTrigger: { trigger: '.final', start: 'top 60%' }
 });
+}
+
+// Сначала подставляем содержимое из базы, потом включаем анимации,
+// чтобы они привязались уже к готовым карточкам.
+loadContent().finally(initAnimations);
 </script>
 </body>
 </html>
